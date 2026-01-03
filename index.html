@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espaço Nexo - Saúde Multidisciplinar</title>
+    
+    <!-- Tailwind CSS (Framework de Estilo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Outfit e Open Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Ícones (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configurações de Cor Personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nexo: {
+                            dark: '#1f1f1f',       // Preto suave para textos
+                            gray: '#f4f4f5',       // Cinza fundo (Zinc 100)
+                            graydark: '#e4e4e7',   // Cinza bordas (Zinc 200)
+                            orange: '#ea580c',     // Laranja principal (Orange 600)
+                            lightorange: '#fff7ed',// Laranja bem claro para fundos
+                            whatsapp: '#25D366',   // Verde WhatsApp
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* Efeito de fade-in suave */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Utilitário para transição de altura */
+        .transition-max-height {
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-nexo-gray text-nexo-dark antialiased selection:bg-nexo-orange selection:text-white">
+
+    <!-- Navegação -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo Texto no Topo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <span class="text-2xl font-bold tracking-tighter text-nexo-dark">
+                            ESPAÇO <span class="text-nexo-orange group-hover:text-orange-600 transition-colors">NEXO</span>
+                        </span>
+                    </a>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-gray-600 hover:text-nexo-orange font-medium transition-colors">Início</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-nexo-orange font-medium transition-colors">O Espaço</a>
+                    <a href="#especialidades" class="text-gray-600 hover:text-nexo-orange font-medium transition-colors">Especialidades</a>
+                    <a href="#localizacao" class="text-gray-600 hover:text-nexo-orange font-medium transition-colors">Localização</a>
+                    <a href="#contato" class="bg-nexo-orange text-white px-6 py-2 rounded-full font-semibold hover:bg-orange-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Agendar Consulta
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-nexo-orange focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-nexo-orange hover:bg-gray-50">Início</a>
+                <a href="#sobre" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-nexo-orange hover:bg-gray-50">O Espaço</a>
+                <a href="#especialidades" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-nexo-orange hover:bg-gray-50">Especialidades</a>
+                <a href="#localizacao" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-nexo-orange hover:bg-gray-50">Localização</a>
+                <a href="#contato" class="block w-full text-center mt-4 bg-nexo-orange text-white px-3 py-3 rounded-md font-bold text-lg">Agendar Agora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Capa) -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Elemento decorativo de fundo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-nexo-orange/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-gray-300/30 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto fade-in-up">
+                
+                <!-- Logo Principal da Capa -->
+                <div class="mb-8 flex justify-center">
+                    <img 
+                        src="logo espaço nexo.jpg" 
+                        alt="Logo Espaço Nexo" 
+                        class="h-32 md:h-48 object-contain drop-shadow-lg mix-blend-multiply"
+                        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+                    >
+                    <div id="logo-fallback" class="hidden text-center">
+                        <div class="w-24 h-24 mx-auto bg-nexo-orange rounded-full flex items-center justify-center mb-4 shadow-lg text-white">
+                            <i data-lucide="activity" class="w-12 h-12"></i>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-bold text-nexo-dark tracking-tighter">
+                            ESPAÇO <span class="text-nexo-orange">NEXO</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-bold text-nexo-dark mb-6 leading-tight">
+                    Sua saúde merece o <span class="text-nexo-orange">melhor cuidado</span><br class="hidden md:block" /> e a melhor localização.
+                </h1>
+                
+                <p class="mt-4 text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Agende sua consulta com especialistas referência em <strong>Porto Alegre</strong>, em um ambiente planejado para o seu bem-estar.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contato" class="bg-nexo-dark text-white hover:bg-gray-800 px-8 py-4 rounded-full text-lg font-semibold transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2">
+                        <i data-lucide="calendar"></i> Agendar Consulta
+                    </a>
+                    <a href="#especialidades" class="bg-white text-nexo-orange border-2 border-nexo-orange hover:bg-nexo-lightorange px-8 py-4 rounded-full text-lg font-semibold transition-all flex items-center justify-center gap-2">
+                        Conhecer Especialidades
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre / Diferenciais -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-nexo-orange rounded-2xl transform rotate-3 opacity-20"></div>
+                    <img src="estrutura.jpg" alt="Estrutura do Espaço Nexo" class="relative rounded-2xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-nexo-orange uppercase tracking-wider mb-2">Conceito Nexo</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-nexo-dark mb-6">Integração e Excelência em Saúde</h3>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        O Espaço Nexo nasceu da necessidade de conectar diferentes áreas da saúde em um único lugar. Acreditamos que o cuidado com o paciente deve ser completo e integrado.
+                    </p>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-nexo-lightorange flex items-center justify-center mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-nexo-orange"></i>
+                            </div>
+                            <span class="ml-3 text-gray-700 font-medium">Equipe multidisciplinar altamente qualificada</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-nexo-lightorange flex items-center justify-center mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-nexo-orange"></i>
+                            </div>
+                            <span class="ml-3 text-gray-700 font-medium">Ambiente moderno e acolhedor</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-nexo-lightorange flex items-center justify-center mt-1">
+                                <i data-lucide="check" class="w-4 h-4 text-nexo-orange"></i>
+                            </div>
+                            <span class="ml-3 text-gray-700 font-medium">Localização privilegiada no coração de Porto Alegre</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section id="especialidades" class="py-20 bg-nexo-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-nexo-dark">Nossas Especialidades</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    Reunimos profissionais de diversas áreas para oferecer um tratamento completo para você.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1 - Nutrição (Dr. Guto Gasparotto) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="guto.jpg" alt="Dr. Guto Gasparotto" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Dr. Guto Gasparotto
+                    </h3>
+                    
+                    <p class="text-gray-600 text-sm mb-6 flex-grow leading-relaxed">
+                        Nutricionista. Doutor e Mestre pela Universidade de São Paulo (USP). Formado pela PUCRS, Especialista em Nutrição Esportiva.<br><br>
+                        Atua com foco no emagrecimento e doenças metabólicas.
+                    </p>
+
+                    <!-- Botão WhatsApp -->
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20o%20Nutri%20Guto" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Nutri Guto
+                    </a>
+                </div>
+
+                <!-- Card 2 - Nutrição PERSONALIZADO (Ciro Moutinho) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="Ciro.jpg" alt="Nutricionista Ciro Moutinho" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Nutr. Ciro Moutinho
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-ciro" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Ciro Moutinho une ciência e prática na Nutrição Esportiva para potencializar a saúde, a estética e a performance de todos os públicos: onívoros, vegetarianos ou veganos.
+                            </p>
+                            <p>
+                                Seu atendimento é inclusivo e personalizado. Não é necessário seguir uma dieta restrita; o foco é adaptar as melhores estratégias à sua realidade atual. Ciro possui um profundo conhecimento em alimentação baseada em plantas, sendo um diferencial tanto para quem já segue essa dieta quanto para quem busca orientações seguras para a transição.
+                            </p>
+                            <p>
+                                Com a Certificação Internacional ISAK, oferece a máxima precisão na avaliação da composição corporal, dado fundamental para traçar metas assertivas. Sua metodologia foge de radicalismos: o objetivo é criar planos alimentares que se encaixam perfeitamente na rotina real do paciente, garantindo a adesão.
+                            </p>
+                            <p>
+                                Para Ciro, a verdadeira mudança acontece através do acompanhamento próximo. Ele prioriza entender a fundo as necessidades, horários e desafios individuais para construir resultados sustentáveis e duradouros.
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-ciro" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-ciro" onclick="toggleText('ciro')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20o%20Nutri%20Ciro" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Nutri Ciro
+                    </a>
+                </div>
+
+                <!-- Card 3 - Nutrição PERSONALIZADO (Leandro) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="paulo leandro alves.jpg" alt="Nutricionista Leandro" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Nutr. Leandro
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-leandro" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Leandro une a segurança técnica hospitalar com a vivência prática de quem conhece os desafios do emagrecimento. Especialista em Nutrição Clínica, Doenças Crônicas e Nutrição Esportiva, traz para o consultório a rigorosa experiência adquirida no Hospital de Clínicas de Porto Alegre (HCPA).
+                            </p>
+                            <p>
+                                Sua abordagem empática nasce de sua própria história. Tendo lidado com o sobrepeso na infância e adolescência, Leandro conhece "na pele" as "brigas com a balança" e os ciclos de perda e reganho de peso. Hoje, unindo essa vivência pessoal à rotina de treinos de musculação, ele compreende profundamente as dificuldades do paciente.
+                            </p>
+                            <p>
+                                Sua metodologia foge de radicalismos: o foco é criar estratégias nutricionais que respeitem a rotina, o orçamento e as preferências do paciente, garantindo adesão e resultados sustentáveis para adultos e idosos.
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-leandro" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-leandro" onclick="toggleText('leandro')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20o%20Nutri%20Leandro" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Nutri Leandro
+                    </a>
+                </div>
+
+                <!-- Card 4 - Nutrição PERSONALIZADO (Carol Machado) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="Carol Machado.jpg" alt="Nutricionista Carol Machado" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Nutr. Carol Machado
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais (para manter padronização) -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-carol" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Nutrição baseada em evidências para mulheres que buscam resultados reais e duradouros. Planos alimentares personalizados, práticos e que se encaixam perfeitamente na sua rotina, sem abrir mão do prazer de comer bem. Alcance seus objetivos de forma leve e saudável!
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-carol" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-carol" onclick="toggleText('carol')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20a%20Nutri%20Carol" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Nutri Carol
+                    </a>
+                </div>
+
+                <!-- Card 5 - Nutrição PERSONALIZADO (Rosane Rodrigues) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="Rosane Rodrigues.jpg" alt="Nutricionista Rosane Rodrigues" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Nutr. Rosane Rodrigues
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-rosane" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Nutricionista Comportamental. Apaixonada por promover saúde e bem-estar através da alimentação. Acredita que cada pessoa é única e, por isso, seu trabalho é baseado em um atendimento individualizado, acolhedor e com foco em resultados reais e sustentáveis.
+                            </p>
+                            <p>
+                                Trabalha com reeducação alimentar, emagrecimento saudável e saúde intestinal.
+                            </p>
+                            <p>
+                                Seu objetivo é ajudar o paciente a encontrar equilíbrio, prazer em comer e mais qualidade de vida — sem dietas restritivas e com muito mais autonomia alimentar.
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-rosane" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-rosane" onclick="toggleText('rosane')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20a%20nutri%20Rosane" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Nutri Rosane
+                    </a>
+                </div>
+
+                <!-- Card 6 - Nutrição PERSONALIZADO (Larissa Nobre) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="Larissa Nobre.jpg" alt="Nutricionista Larissa Nobre" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Nutr. Larissa Nobre
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-larissa" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Nutricionista apaixonada pela arte de cozinhar, dedica seu trabalho a guiar mulheres a viverem o climatério e a menopausa com plenitude, saúde e longevidade. Ela acredita que a alimentação nesta fase não deve ser um fardo, mas uma aliada. Por isso, suas estratégias são baseadas em evidências científicas, mas livres de radicalismos, unindo o conhecimento técnico ao prazer à mesa.
+                            </p>
+                            <p>
+                                Seu foco é auxiliar mulheres a gerenciarem os sintomas da menopausa, recuperar a autoestima e controlar condições que podem surgir ou se agravar nesta etapa, como diabetes, pressão alta, alterações de colesterol e o ganho de peso.
+                            </p>
+                            <p>
+                                Atualmente, cursa pós-graduação em Fitoterapia, buscando na natureza soluções naturais e eficazes para potencializar o bem-estar de suas pacientes.
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-larissa" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-larissa" onclick="toggleText('larissa')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20a%20nutri%20Larissa" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Nutri Larissa
+                    </a>
+                </div>
+
+                <!-- Card 7 - Prof. David Stewart (NOVO) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="David stewart.jpg" alt="Professor David Stewart" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Prof. David Stewart
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-david" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Com mais de 26 anos de experiência em musculação e 18 anos de atuação como Personal Trainer, David Stewart é reconhecido por sua abordagem prática, técnica e orientada a resultados. Especialista em musculação avançada, atua também como palestrante e mentor esportivo, levando conhecimento e motivação a alunos, profissionais e interessados em performance física.
+                            </p>
+                            <p>
+                                David é CEO do projeto “Shape40Mais”, um programa de transformação física focado em homens e mulheres acima dos 40 anos, combinando ciência do treinamento, estratégias de hipertrofia e emagrecimento, e uma metodologia voltada para longevidade e estética.
+                            </p>
+                            <p>
+                                Com um histórico sólido e um método comprovado, David Stewart se destaca como referência em treinamento personalizado e desenvolvimento físico de alta performance.
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-david" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-david" onclick="toggleText('david')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20o%20professor%20David%20Stewart." target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Prof. David
+                    </a>
+                </div>
+
+                <!-- Card 8 - Psicólogo Daniel Dalmás (NOVO) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition-shadow border border-gray-100 group flex flex-col h-full relative overflow-hidden">
+                    <div class="w-full h-96 mb-4 overflow-hidden rounded-xl bg-gray-50">
+                        <img src="Daniel Dalmas.jpg" alt="Psicólogo Daniel Dalmás" class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <h3 class="text-xl font-bold text-nexo-dark mb-2 flex items-center gap-2">
+                        Psicólogo Daniel Dalmás
+                    </h3>
+                    
+                    <!-- Texto com Ler Mais -->
+                    <div class="relative flex-grow mb-4">
+                        <div id="text-daniel" class="text-gray-600 text-sm space-y-3 leading-relaxed max-h-32 overflow-hidden transition-all duration-500">
+                            <p>
+                                Psicologia com compromisso mútuo e sem julgamentos.
+                            </p>
+                            <p>
+                                Daniel Dalmás é um psicólogo clínico que atua com foco na saúde mental, emagrecimento, resolução de conflitos e busca de razão existencial, através do manejo de emoções, hábitos e da forma como a pessoa se relaciona consigo mesma.
+                            </p>
+                            <p>
+                                No processo terapêutico, é possível entender os gatilhos emocionais que sabotam os resultados e que levam a um “comer emocional”, quando a comida busca preencher uma falta ou a compensar frustrações.
+                            </p>
+                            <p>
+                                O cuidado com uma alimentação saudável e o processo de emagrecimento são únicos para cada pessoa. Trabalhar as causas por trás dos padrões pode ser fundamental para tornar a jornada mais consciente e com melhores resultados.
+                            </p>
+                            <p>
+                                Se você quer mudar hábitos sem se culpar, com um atendimento humanizado e de forma consistente, o Daniel pode te ajudar.
+                            </p>
+                        </div>
+                        <!-- Degradê para indicar mais texto -->
+                        <div id="fade-daniel" class="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-white to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <button id="btn-daniel" onclick="toggleText('daniel')" class="text-nexo-orange font-bold text-sm mb-6 hover:underline focus:outline-none self-start">
+                        Ler mais
+                    </button>
+
+                    <a href="https://wa.me/555199432996?text=Desejo%20marcar%20consulta%20com%20a%20Psicologo%20Daniel" target="_blank" class="w-full bg-nexo-whatsapp hover:bg-green-600 text-white py-3 rounded-lg font-bold flex items-center justify-center gap-2 transition-colors shadow-md hover:shadow-lg mt-auto">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Agendar com Psic. Daniel
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e CTA -->
+    <section id="localizacao" class="relative py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Informações -->
+                <div class="flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-nexo-dark mb-6">A Melhor Localização de Porto Alegre</h2>
+                    <p class="text-gray-600 mb-8 text-lg">
+                        Estamos situados em um ponto estratégico para facilitar o seu acesso. O Espaço Nexo oferece estacionamento no local e fácil acesso via transporte público.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-nexo-orange mt-1"></i>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-nexo-dark">Endereço</h4>
+                                <p class="text-gray-600">R. Gomes Jardim, 301 Sala 601​ - Santana<br>Porto Alegre - RS - 90620-130</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="clock" class="w-6 h-6 text-nexo-orange mt-1"></i>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-nexo-dark">Horário de Atendimento</h4>
+                                <p class="text-gray-600">Segunda a Sexta: 08h às 20h<br>Sábado: 08h às 12h</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="phone" class="w-6 h-6 text-nexo-orange mt-1"></i>
+                            <div class="ml-4">
+                                <h4 class="font-bold text-nexo-dark">Contato</h4>
+                                <p class="text-gray-600">(51) 9943-2996</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mapa (Iframe Placeholder) -->
+                <div class="h-[400px] bg-gray-200 rounded-2xl overflow-hidden shadow-lg relative">
+                    <!-- Mapa do Google Maps incorporado (Apontando para o centro de POA como exemplo) -->
+                    <iframe 
+                        src="https://maps.google.com/maps?q=R.%20Gomes%20Jardim%2C%20301%20-%20Santana%2C%20Porto%20Alegre%20-%20RS&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Contato -->
+    <section id="contato" class="py-20 bg-nexo-dark text-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Agende sua Consulta</h2>
+            <p class="text-gray-400 mb-10">
+                Preencha o formulário abaixo e nossa equipe entrará em contato para confirmar o melhor horário para você.
+            </p>
+
+            <form class="space-y-4 text-left bg-white/5 p-8 rounded-2xl border border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Nome Completo</label>
+                        <input type="text" class="w-full bg-nexo-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-nexo-orange focus:ring-1 focus:ring-nexo-orange transition-colors" placeholder="Seu nome">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1">Telefone / WhatsApp</label>
+                        <input type="tel" class="w-full bg-nexo-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-nexo-orange focus:ring-1 focus:ring-nexo-orange transition-colors" placeholder="(51) 99999-9999">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Especialidade de Interesse</label>
+                    <select class="w-full bg-nexo-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-nexo-orange focus:ring-1 focus:ring-nexo-orange transition-colors">
+                        <option>Selecione uma opção</option>
+                        <option>Nutrição (Dr. Guto)</option>
+                        <option>Nutrição (Dr. Ciro)</option>
+                        <option>Nutrição (Dr. Leandro)</option>
+                        <option>Nutrição (Dra. Carol)</option>
+                        <option>Nutrição (Dra. Rosane)</option>
+                        <option>Nutrição (Dra. Larissa)</option>
+                        <option>Prof. David Stewart (Ed. Física)</option>
+                        <option>Psicólogo Daniel Dalmás</option>
+                        <option>Outra</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Mensagem (Opcional)</label>
+                    <textarea rows="3" class="w-full bg-nexo-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-nexo-orange focus:ring-1 focus:ring-nexo-orange transition-colors" placeholder="Gostaria de agendar para o período da manhã..."></textarea>
+                </div>
+                <button type="button" onclick="alert('Mensagem simulada enviada com sucesso!')" class="w-full bg-nexo-orange hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition-colors shadow-lg mt-4">
+                    Solicitar Agendamento
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+                
+                <!-- Coluna 1: Marca e Copyright -->
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="text-3xl font-bold text-white tracking-tighter mb-4">
+                        ESPAÇO <span class="text-nexo-orange">NEXO</span>
+                    </div>
+                    <p class="text-sm text-gray-500">
+                        Espaço Nexo 2025 © Todos os direitos reservados
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Contato e Endereço -->
+                <div class="flex flex-col items-center md:items-start space-y-3">
+                    <h4 class="text-white font-semibold text-lg mb-2">Contato & Localização</h4>
+                    <p class="text-sm hover:text-white transition-colors">
+                        R. Gomes Jardim, 301 Sala 601​ - Santana<br>
+                        Porto Alegre - RS - 90620-130
+                    </p>
+                    <a href="mailto:contato@espaconexo.com.br" class="text-sm hover:text-nexo-orange transition-colors">
+                        contato@espaconexo.com.br
+                    </a>
+                    <a href="https://www.espaconexo.com.br" class="text-sm hover:text-nexo-orange transition-colors">
+                        www.espaconexo.com.br
+                    </a>
+                </div>
+
+                <!-- Coluna 3: Conecte-se -->
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="text-white font-semibold text-lg mb-4">Conecte-se</h4>
+                    <a href="https://instagram.com/espaconexo" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-nexo-orange transition-colors group text-lg">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                        <span class="font-medium">@espaconexo</span>
+                    </a>
+                    <div class="mt-4 flex items-center gap-2 text-gray-400">
+                        <i data-lucide="phone" class="w-6 h-6 text-nexo-orange"></i>
+                        <span class="font-medium">(51) 9943-2996</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script para Ícones e Interações -->
+    <script>
+        // Inicializa ícones Lucide
+        lucide.createIcons();
+
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Efeito de Navbar ao rolar
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Função para Ler Mais / Ler Menos
+        function toggleText(id) {
+            const textElement = document.getElementById('text-' + id);
+            const buttonElement = document.getElementById('btn-' + id);
+            const fadeElement = document.getElementById('fade-' + id);
+
+            if (textElement.classList.contains('max-h-32')) {
+                // Expandir
+                textElement.classList.remove('max-h-32');
+                textElement.classList.remove('overflow-hidden');
+                fadeElement.classList.add('hidden');
+                buttonElement.innerText = "Ler menos";
+            } else {
+                // Colapsar
+                textElement.classList.add('max-h-32');
+                textElement.classList.add('overflow-hidden');
+                fadeElement.classList.remove('hidden');
+                buttonElement.innerText = "Ler mais";
+            }
+        }
+    </script>
+</body>
+</html>
